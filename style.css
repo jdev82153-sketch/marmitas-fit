@@ -1,0 +1,64 @@
+:root{
+  --bg:#FFFFFF; --surface:#EAF6EC; --ink:#17231B; --muted:#51614F; --brand:#14532D; --brand-ink:#FFFFFF;
+  --cta:#F97316; --cta-ink:#1A0E02; --line:#CFE3D3; --accent:#FDE68A;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A13; --surface:#17271D; --ink:#EAF3EC; --muted:#A5B8A8; --brand:#86D19B; --brand-ink:#0F1A13;
+    --cta:#FB923C; --cta-ink:#1A0E02; --line:#2A4032; --accent:#3A3312; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A13; --surface:#17271D; --ink:#EAF3EC; --muted:#A5B8A8; --brand:#86D19B; --brand-ink:#0F1A13;
+  --cta:#FB923C; --cta-ink:#1A0E02; --line:#2A4032; --accent:#3A3312; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:clamp(25px,6vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 14px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.hero{background:var(--brand);color:var(--brand-ink);padding:48px 0 40px}
+.hero p{font-size:19px;opacity:.95}
+.hero .tag{display:inline-block;background:var(--accent);color:#2B2406;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:18px}
+:root[data-theme="dark"] .hero .tag,
+:root:not([data-theme="light"]) .hero .tag{color:#FDE68A}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .hero .tag{color:#2B2406}}
+.cta{display:block;text-align:center;background:var(--cta);color:var(--cta-ink);font-weight:800;font-size:19px;text-decoration:none;padding:17px 22px;border-radius:14px;margin:22px 0 8px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.cta:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.small{font-size:14px;opacity:.85;text-align:center}
+.pain li,.inside li,.bonus li{margin-bottom:10px}
+ul{padding-left:20px;margin:0 0 8px}
+.surface{background:var(--surface)}
+.day{border:2px solid var(--brand);border-radius:14px;overflow:hidden;background:var(--bg)}
+.day h3{margin:0;background:var(--brand);color:var(--brand-ink);padding:10px 16px;font-size:16px}
+.day div{padding:14px 16px}
+.day div+div{border-top:1px solid var(--line)}
+.day b{display:block;margin-bottom:2px}
+.day span{font-size:15px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0;text-align:center}
+.stats div{background:var(--surface);border-radius:12px;padding:14px 6px}
+.stats strong{display:block;font-size:26px;font-weight:800;color:var(--brand)}
+.stats span{font-size:13px;color:var(--muted);line-height:1.2;display:block}
+.price{border:3px solid var(--brand);border-radius:18px;padding:26px 20px;text-align:center;background:var(--bg)}
+.price .v{font-size:56px;font-weight:800;color:var(--brand);line-height:1}
+.price .v small{font-size:22px;vertical-align:top;margin-right:4px}
+.guar{display:flex;gap:16px;align-items:flex-start;background:var(--accent);border-radius:16px;padding:20px}
+.guar svg{flex:0 0 44px}
+:root{--gtxt:#2B2406}
+:root[data-theme="dark"]{--gtxt:#FDE68A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gtxt:#FDE68A}}
+.guar{color:var(--gtxt)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta:active{transform:none}}
